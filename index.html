@@ -13,7 +13,7 @@
 const CONFIG = {
   passcode: "020669",          // รหัสวันครบรอบ 6 ตัว
   year: "2027",                // ปีบนการ์ด (เลข 0 ตัวแรกจะกลายเป็นดอกทานตะวัน)
-  anniversaryDate: "2 มิ.ย. 2569",         // วันที่บนป้ายช่อดอกไม้ เช่น "14 ก.พ. 2570" (เว้นว่างได้)
+  anniversaryDate: "",         // วันที่บนป้ายช่อดอกไม้ เช่น "14 ก.พ. 2570" (เว้นว่างได้)
 
   // หน้า 1 การ์ดปีใหม่
   page1: {
@@ -63,7 +63,7 @@ const CONFIG = {
 
   // หน้า 5 ข้อความครบรอบ
   page5: {
-    title: "อ้วนคือพระอาทิตย์ของเค้านะ",
+    title: "",                 // เว้นว่าง = แสดงรูปหัวใจตรงกลางแทนหัวข้อ
     message: [
       "ขอบคุณที่อยู่ด้วยกันมาจนถึงวันนี้ แล้วก็อยากให้อ้วนอยู่กับเค้าไปอีกนานๆเลยนะ ขอบคุณที่เข้ามาเป็นความสุขในชีวิตเค้า ไม่รู้เลยว่าถ้าไม่มีอ้วน เค้าจะมีความสุขได้เท่ากับตอนที่มีอ้วนอยู่ข้างๆไหม ขอบคุณที่เป็นแฟนที่ดีมาตลอด ขอบคุณที่ไม่เคยปล่อยมือเค้าไปไหน แม้ในตอนที่เราทะเลาะกัน",
       "ถึงเราจะทะเลาะกันบ่อย แต่เค้าก็ไม่เคยคิดอยากจะเลิกกับอ้วนเลย เค้ารู้ว่าตัวเค้าเองก็ไม่ได้ดีอะไร ชอบหาเรื่องทะเลาะ งอนนู่นงอนนี่ไปเรื่อย แถมประสาทแดกอีก 555 แต่เค้าน่ะตั้งใจรักอ้วนมาตลอดเลยนะ ไม่อยากทำให้อ้วนเสียใจ ไม่อยากทำให้อ้วนรู้สึกไม่ดี เค้าจะไม่มีวันนอกใจอ้วนไปหาคนอื่น เพราะอ้วนคือคนเดียวที่เค้าอยากอยู่ด้วย",
@@ -154,6 +154,7 @@ svg{display:block;overflow:visible}
 .paper{box-shadow:0 18px 44px #8d6bb544}
 #p2 .sign{color:var(--red2)}
 #p5 .sign{color:var(--red2)}
+.hrt svg{width:46px;margin:2px auto 0;animation:beat 1.4s ease-in-out infinite}@keyframes beat{0%,60%,100%{transform:none}30%{transform:scale(1.14)}}
 .cor{position:absolute;width:96px;pointer-events:none}.cor.a{right:-20px;bottom:-34px}.cor.b{left:-12px;top:-44px;width:70px}
 #p5 .sign{padding-right:62px}
 .page.on .msg p,.page.on .sign{animation:up .7s both}@keyframes up{from{opacity:0;transform:translateY(12px)}}
@@ -292,6 +293,7 @@ $('art1').innerHTML=`<path d="M-200 196Q175 160 550 196V400H-200Z" fill="#f7c9de
 const get=k=>k.split('.').reduce((o,p)=>o[p],CONFIG);
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=get(e.dataset.t));
 document.querySelectorAll('[data-m]').forEach(e=>{const m=get(e.dataset.m+'.message');m.forEach((t,i)=>{const p=document.createElement('p');p.textContent=t;p.style.animationDelay=.5+i*.45+'s';e.append(p)});e.nextElementSibling.style.animationDelay=.6+m.length*.45+'s'});
+if(!CONFIG.page5.title){const h=document.querySelector('#p5 h2');h.className='hrt';h.setAttribute('aria-hidden','true');h.innerHTML=`<svg viewBox="0 0 40 38">${heart('#f4709a','#e2527f')}</svg>`}
 $('peek2').innerHTML=peek({hat:1});$('peek5').innerHTML=peek({happy:1,flower:1});
 
 /* ---------- กลีบดอก / คอนเฟตติ ---------- */
